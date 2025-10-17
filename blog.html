@@ -12,14 +12,20 @@
 <body>
     <!-- HEADER -->
     <header>
-            <a href="index.html"> <img id="logo" src="img/Logosaintednegropequeño.png" alt="Logo del restaurante"></a>
-        <nav>
-            <a href="Ropa.html">Ropa</a>
-            <a href="blog.html">Blog</a>
-            <a href="contacto.html">Contacto</a>
-        </nav>
-    </header>
+    <a href="index.html">
+      <img id="logo" src="img/Logosaintednegropequeño.png" alt="Logo del restaurante">
+    </a>
 
+    <!-- Botón hamburguesa -->
+    <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+
+    <nav class="nav-links">
+      <a href="Ropa.html">Ropa</a>
+      <a href="blog.html">Blog</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+  
     <div class="blog-container">
     <div class="card">
       <img src="img/descarga (3).jpg" alt="San Francisco de Asís">
@@ -140,5 +146,19 @@
   </div>
 </footer>
 
+<!-- SCRIPT: menú desplegable -->
+  <script>
+    const menuBtn = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav-links');
+
+    menuBtn.addEventListener('click', () => {
+      nav.classList.toggle('active');
+    });
+
+    // Cierra el menú al hacer clic en un enlace (UX móvil)
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => nav.classList.remove('active'));
+    });
+  </script>
 </body>
 </html>

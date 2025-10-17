@@ -2,23 +2,32 @@
 <html lang="es">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulario de contacto</title>
-      <link rel="stylesheet" href="css/contacto.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="img/IsotipoSainted.png" type="image/x-icon">
+  <title>Sainted</title>
+  <link rel="stylesheet" href="css/contacto.css">
 
     
 </head>
 
 <body>
-    <header>
-        <a href="index.html"> <img id="logo" src="img/Logosaintednegropequeño.png" alt="Logo del restaurante"></a>
-        <nav>
-            <a href="Ropa.html">Ropa</a>
-            <a href="blog.html">Blog</a>
-            <a href="formulario.html">Contacto</a>
-        </nav>
-    </header>
+    <!-- HEADER -->
+  <header>
+    <a href="index.html">
+      <img id="logo" src="img/Logosaintednegropequeño.png" alt="Logo del restaurante">
+    </a>
+
+    <!-- Botón hamburguesa -->
+    <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+
+    <nav class="nav-links">
+      <a href="Ropa.html">Ropa</a>
+      <a href="blog.html">Blog</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+
     <div class="video-container">
         <video src="img/19092135-uhd_3840_2160_24fps.mp4" autoplay muted loop playsinline></video>
         <h1>Sainted Contact Page</h1>
@@ -97,6 +106,20 @@
             <p>© 2025 Sainted. Todos los derechos reservados.</p>
         </div>
     </footer>
+
+    <script>
+    const menuBtn = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav-links');
+
+    menuBtn.addEventListener('click', () => {
+      nav.classList.toggle('active');
+    });
+
+    // Cierra el menú al hacer clic en un enlace (UX móvil)
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => nav.classList.remove('active'));
+    });
+  </script>
 </body>
 
 </html>

@@ -2,40 +2,49 @@
 <html lang="es">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <link rel="icon" href="img/IsotipoSainted.png" type="image/x-icon">
-    <title>Sainted</title>
-    <link rel="stylesheet" href="css/index.css">
-
-</head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="img/IsotipoSainted.png" type="image/x-icon">
+  <title>Sainted</title>
+  <link rel="stylesheet" href="css/index.css">
 </head>
 
 <body>
-<!-- HEADER -->
-    <header>
-            <a href="index.html"> <img id="logo" src="img/Logosaintednegropequeño.png" alt="Logo del restaurante"></a>
-        <nav>
-            <a href="Ropa.html">Ropa</a>
-            <a href="blog.html">Blog</a>
-            <a href="contacto.html">Contacto</a>
-        </nav>
-    </header>
 
-    <!-- VIDEO DE FONDO -->
-    <div class="video-container">
+  <!-- HEADER -->
+  <header>
+    <a href="index.html">
+      <img id="logo" src="img/Logosaintednegropequeño.png" alt="Logo del restaurante">
+    </a>
+
+    <!-- Botón hamburguesa -->
+    <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+
+    <nav class="nav-links">
+      <a href="Ropa.html">Ropa</a>
+      <a href="blog.html">Blog</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- VIDEO DE FONDO -->
+  <div class="video-container">
     <video autoplay muted loop class="video-background">
-        <source src="img/videocrafted-sainted.mp4" type="video/mp4">
+      <source src="img/videocrafted-sainted.mp4" type="video/mp4">
     </video>
     <img src="img/Logosaintednegro.png" alt="Logo" class="center-image">
-</div>
+  </div>
 
-     <section class="mision">
+  <!-- MISIÓN -->
+  <section class="mision">
     <h1>NUESTRA MISIÓN</h1>
-    <p>Sainted nace de la pasión por crear streetwear que refleje los valores cristianos sin comprometer el estilo. Cada diseño cuenta una historia, cada prenda lleva un mensaje de fe, esperanza y amor.</p>
-    <p>Somos una marca emergente que busca inspirar a la comunidad a través de la moda, compartiendo historias de santos que han marcado la historia del cristianismo.</p>
+    <p>Sainted nace de la pasión por crear streetwear que refleje los valores cristianos sin comprometer el estilo.
+      Cada diseño cuenta una historia, cada prenda lleva un mensaje de fe, esperanza y amor.</p>
+    <p>Somos una marca emergente que busca inspirar a la comunidad a través de la moda, compartiendo historias de
+      santos que han marcado la historia del cristianismo.</p>
   </section>
 
+  <!-- ÚNETE -->
   <section class="unete">
     <h2>¿LISTO PARA UNIRTE?</h2>
     <p>Descubre nuestra colección y encuentra prendas que expresen tu fe con estilo.</p>
@@ -45,6 +54,7 @@
     </div>
   </section>
 
+  <!-- FOOTER -->
   <footer class="footer">
   <div class="footer-container">
 
@@ -98,6 +108,21 @@
     <p>© 2025 Sainted. Todos los derechos reservados.</p>
   </div>
 </footer>
-</body>
 
+  <!-- SCRIPT: menú desplegable -->
+  <script>
+    const menuBtn = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav-links');
+
+    menuBtn.addEventListener('click', () => {
+      nav.classList.toggle('active');
+    });
+
+    // Cierra el menú al hacer clic en un enlace (UX móvil)
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => nav.classList.remove('active'));
+    });
+  </script>
+
+</body>
 </html>
